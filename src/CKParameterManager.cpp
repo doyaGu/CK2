@@ -364,7 +364,7 @@ CKERROR CKParameterManager::RegisterNewFlags(CKGUID FlagsGuid, CKSTRING FlagsNam
     CKParameterTypeDesc flagDesc;
     flagDesc.Guid = FlagsGuid;
     flagDesc.TypeName = FlagsName;
-    flagDesc.DerivedFrom = CKPGUID_FLAGS;
+    flagDesc.DerivedFrom = CKPGUID_INT;
     flagDesc.DefaultSize = sizeof(CKDWORD);
     flagDesc.CopyFunction = CK_ParameterCopier_Dword;
     flagDesc.StringFunction = CKFlagsStringFunc;

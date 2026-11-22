@@ -597,6 +597,13 @@ add_ck2_test(CKParameterOperationRegressionTest
         CK2 VxMath
 )
 
+add_ck2_test(CKParameterTypeRegistrationTest
+        SOURCES
+        CKParameterTypeRegistrationTest.cpp
+        DEPENDENCIES
+        CK2 VxMath
+)
+
 add_ck2_test(CKBehaviorHierarchyPostLoadRegressionTest
         SOURCES
         CKBehaviorHierarchyPostLoadRegressionTest.cpp
