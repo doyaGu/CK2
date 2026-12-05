@@ -317,6 +317,7 @@ if (CK2_INSTALL)
                 EXPORT CK2Targets
                 RUNTIME DESTINATION Bin COMPONENT Runtime
                 LIBRARY DESTINATION Bin COMPONENT Runtime
+                        NAMELINK_COMPONENT Development
                 ARCHIVE DESTINATION lib COMPONENT Development
         )
     endif ()
