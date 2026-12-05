@@ -1,7 +1,7 @@
 # =============================================================================
 # CK2 - Virtools CK Engine Library
 # =============================================================================
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
 project(CK2
         VERSION 0.1.0

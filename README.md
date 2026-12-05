@@ -51,7 +51,7 @@ See the [NeMo2 build guide](https://github.com/doyaGu/NeMo2/blob/main/BUILD.md) 
 
 Requirements:
 
-- CMake 3.16+
+- CMake 3.25+
 - A C++ toolchain supported by CMake
 - The nested `miniz` submodule
 - VxMath, resolved from an adjacent `../VxMath` checkout when present or fetched by the standalone build

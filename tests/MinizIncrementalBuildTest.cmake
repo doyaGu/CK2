@@ -1,10 +1,10 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
 file(REMOVE_RECURSE "${TEST_ROOT}")
 file(MAKE_DIRECTORY "${TEST_ROOT}/source/deps")
 file(COPY "${DEPENDENCY_DIR}/" DESTINATION "${TEST_ROOT}/source/deps" PATTERN ".git" EXCLUDE)
 file(WRITE "${TEST_ROOT}/source/CMakeLists.txt" [=[
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 project(MinizIncrementalCheck C)
 add_subdirectory(deps)
 add_executable(miniz_incremental_consumer consumer.c)
