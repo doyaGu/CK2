@@ -4,6 +4,7 @@
 #include <gtest/gtest.h>
 #include <cstdio>
 #include <filesystem>
+#include <iterator>
 #ifdef _WIN32
 #include <process.h>
 #else
@@ -24,6 +25,9 @@
 #include "../../Plugins/ImageReader/BmpReader.cpp"
 
 CKPluginInfo g_ImageReader_PluginInfo[READER_COUNT];
+
+static constexpr const char *ImageIoExtensions[] = {"bmp", "qif", "alt"};
+static_assert(std::size(ImageIoExtensions) <= READER_COUNT);
 
 // Chunk serialization is outside the file reader/writer paths tested here.
 CKSTRING CKJustFile(CKSTRING) {
@@ -141,7 +145,7 @@ private:
     CKBitmapProperties *Borrowed;
 };
 
-static int ImageIoCount() { return READER_COUNT; }
+static int ImageIoCount() { return static_cast<int>(std::size(ImageIoExtensions)); }
 static CKPluginInfo *ImageIoInfo(int index) { return &g_ImageReader_PluginInfo[index]; }
 static CKDataReader *ImageIoCreate(int index) {
     if (ImageIo.UnavailableMask & (1 << index)) return nullptr;
@@ -174,10 +178,9 @@ class CKBitmapDataImageIoTest : public ::testing::Test {
 protected:
     static void SetUpTestSuite() {
         ASSERT_EQ(CK_OK, CKStartUp());
-        const char *extensions[] = {"bmp","qif","alt"};
-        for (int i = 0; i < READER_COUNT; ++i) {
+        for (int i = 0; i < ImageIoCount(); ++i) {
             g_ImageReader_PluginInfo[i].m_Type = CKPLUGIN_BITMAP_READER;
-            g_ImageReader_PluginInfo[i].m_Extension = extensions[i];
+            g_ImageReader_PluginInfo[i].m_Extension = ImageIoExtensions[i];
             g_ImageReader_PluginInfo[i].m_GUID = i ? CKGUID(0x18510001, i) : BMPREADER_GUID;
         }
         ASSERT_EQ(CK_OK, CKGetPluginManager()->RegisterStaticPlugin("Bitmap image IO fixture", ImageIoCount, ImageIoInfo, ImageIoCreate));
