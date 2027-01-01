@@ -152,7 +152,10 @@ add_ck2_test(CKBitmapReaderTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKBitmapReaderTest PRIVATE CK_LIB)
 
 add_ck2_test(CKDataReaderTest
@@ -161,7 +164,10 @@ add_ck2_test(CKDataReaderTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKDataReaderTest PRIVATE CK_LIB)
 
 add_ck2_test(CKImageReaderPropertyLifecycleTest
@@ -170,7 +176,10 @@ add_ck2_test(CKImageReaderPropertyLifecycleTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKImageReaderPropertyLifecycleTest PRIVATE CK_LIB)
 target_compile_features(CKImageReaderPropertyLifecycleTest PRIVATE cxx_std_17)
 
@@ -180,7 +189,10 @@ add_ck2_test(CKPcxDecodeTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKPcxDecodeTest PRIVATE CK_LIB)
 target_compile_features(CKPcxDecodeTest PRIVATE cxx_std_17)
 
@@ -190,7 +202,10 @@ add_ck2_test(CKBmpTgaDecodeTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKBmpTgaDecodeTest PRIVATE CK_LIB)
 target_compile_features(CKBmpTgaDecodeTest PRIVATE cxx_std_17)
 
@@ -198,7 +213,10 @@ add_ck2_test(CKBmpTgaSaveTest
         SOURCES CKBmpTgaSaveTest.cpp
                 ../../Plugins/ImageReader/ImageReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKBmpTgaSaveTest PRIVATE CK_LIB)
 target_compile_features(CKBmpTgaSaveTest PRIVATE cxx_std_17)
 
@@ -208,7 +226,10 @@ add_ck2_test(CKBmpTgaSaveArithmeticTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKBmpTgaSaveArithmeticTest PRIVATE CK_LIB)
 target_compile_features(CKBmpTgaSaveArithmeticTest PRIVATE cxx_std_17)
 
@@ -218,7 +239,10 @@ add_ck2_test(CKBmpPaletteSaveTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKBmpPaletteSaveTest PRIVATE CK_LIB)
 target_compile_features(CKBmpPaletteSaveTest PRIVATE cxx_std_17)
 
@@ -228,7 +252,10 @@ add_ck2_test(CKImageSaveSignedPitchTest
                 ../../Plugins/ImageReader/BmpReader.cpp
                 ../../Plugins/ImageReader/TgaReader.cpp
                 ../../Plugins/ImageReader/PcxReader.cpp
-        DEPENDENCIES CK2 VxMath)
+                ../../Plugins/ImageReader/JpgReader.cpp
+                ../../Plugins/ImageReader/PngReader.cpp
+                ../../Plugins/ImageReader/StbImageCodec.cpp
+        DEPENDENCIES CK2 VxMath stb)
 target_compile_definitions(CKImageSaveSignedPitchTest PRIVATE CK_LIB)
 target_compile_features(CKImageSaveSignedPitchTest PRIVATE cxx_std_17)
 
