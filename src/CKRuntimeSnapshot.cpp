@@ -3,17 +3,16 @@
 #include "CKDebugContext.h"
 #include "CKObjectManager.h"
 
-namespace {
 constexpr int MaxBytes = 32 * 1024 * 1024;
 constexpr int MaxEntries = 262144;
 constexpr CKDWORD Format = 0x32534b43; // CKS2, little endian
 
-bool Ready(CKContext *ctx) {
+static bool Ready(CKContext *ctx) {
     return ctx && !ctx->m_Init && !ctx->m_InLoad && !ctx->m_InClearAll && !ctx->m_Saving &&
            !ctx->m_CurrentManager && !ctx->m_DeferDestroyObjects && !ctx->GetDebugContext()->InDebug;
 }
 
-bool ModulesValid(const CKSnapshotSection *modules, int count) {
+static bool ModulesValid(const CKSnapshotSection *modules, int count) {
     if (count < 0 || count > 256 || (count && !modules)) return false;
     for (int i = 0; i < count; ++i) {
         const auto &m = modules[i];
@@ -24,9 +23,8 @@ bool ModulesValid(const CKSnapshotSection *modules, int count) {
     return true;
 }
 
-CKDWORD Checksum(const CKBYTE *bytes, int size) {
+static CKDWORD Checksum(const CKBYTE *bytes, int size) {
     return CKComputeDataCRC(reinterpret_cast<const char *>(bytes), size);
-}
 }
 
 class CKSnapshotCodec {
