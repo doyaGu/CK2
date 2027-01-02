@@ -198,6 +198,7 @@ endif ()
 # Function to configure common target settings
 function(ck2_configure_target TARGET_NAME)
     target_compile_features(${TARGET_NAME} PRIVATE cxx_std_11)
+    set_target_properties(${TARGET_NAME} PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
     if (CK2_ENABLE_RUNTIME_SNAPSHOT)
         target_compile_definitions(${TARGET_NAME} PUBLIC CK2_ENABLE_RUNTIME_SNAPSHOT=1)
     endif ()
